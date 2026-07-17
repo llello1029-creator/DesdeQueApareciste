@@ -1,0 +1,1307 @@
+/* =====================================
+        CONFIGURACIÓN GENERAL
+===================================== */
+
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    background:#050510;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+
+}
+
+
+h1,h2{
+
+    font-family:'Playfair Display',serif;
+
+}
+
+
+button{
+
+    border:none;
+    cursor:pointer;
+
+    padding:15px 35px;
+
+    border-radius:40px;
+
+    background:linear-gradient(45deg,#ff4f9a,#ff8dc7);
+
+    color:white;
+
+    font-size:16px;
+
+    transition:.4s;
+
+}
+
+
+button:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:
+    0 0 20px #ff4f9a;
+
+}
+
+
+
+/* =====================================
+             ESTRELLAS
+===================================== */
+
+
+#stars,
+#stars2,
+#stars3{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background-repeat:repeat;
+
+z-index:-2;
+
+}
+
+
+#stars{
+
+background-image:
+radial-gradient(white 1px,transparent 1px);
+
+background-size:120px 120px;
+
+animation:mover 80s linear infinite;
+
+}
+
+
+
+#stars2{
+
+background-image:
+radial-gradient(#ffffffaa 1px,transparent 1px);
+
+background-size:200px 200px;
+
+animation:mover 120s linear infinite;
+
+}
+
+
+
+#stars3{
+
+background-image:
+radial-gradient(#ff9bd7 1px,transparent 1px);
+
+background-size:300px 300px;
+
+animation:mover 160s linear infinite;
+
+}
+
+
+
+@keyframes mover{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-1000px);
+}
+
+}
+
+
+
+/* =====================================
+        OVERLAY DE DESENFOQUE
+===================================== */
+
+.overlayDesenfoque{
+
+position:fixed;
+
+inset:0;
+
+z-index:15;
+
+backdrop-filter:blur(0px);
+
+-webkit-backdrop-filter:blur(0px);
+
+pointer-events:none;
+
+transition:1.5s;
+
+background:rgba(5,5,16,0);
+
+}
+
+
+body.cartaAbierta .overlayDesenfoque{
+
+backdrop-filter:blur(6px);
+
+-webkit-backdrop-filter:blur(6px);
+
+background:rgba(5,5,16,.35);
+
+}
+
+
+
+
+
+
+
+/* =====================================
+              INICIO
+===================================== */
+
+
+#inicio{
+
+height:100vh;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+position:relative;
+
+text-align:center;
+
+}
+
+
+
+.oscuro{
+
+position:absolute;
+
+inset:0;
+
+background:
+linear-gradient(
+rgba(0,0,0,.3),
+rgba(0,0,0,.85)
+);
+
+}
+
+
+
+.contenidoInicio{
+
+position:relative;
+
+z-index:2;
+
+}
+
+
+
+.frasesInicio{
+
+position:relative;
+
+height:180px;
+
+}
+
+
+
+.frase{
+
+position:absolute;
+
+top:50%;
+
+left:0;
+
+width:100%;
+
+text-align:center;
+
+transform:translateY(-50%);
+
+font-size:35px;
+
+font-weight:300;
+
+opacity:0;
+
+animation:apareceDesaparece 2.5s ease forwards;
+
+}
+
+
+
+.frase:nth-child(1){
+
+animation-delay:.5s;
+
+}
+
+
+.frase:nth-child(2){
+
+animation-delay:3s;
+
+}
+
+
+.frase:nth-child(3){
+
+animation-delay:5.5s;
+
+}
+
+
+.frase:nth-child(4){
+
+animation-delay:8s;
+
+}
+
+
+
+@keyframes apareceDesaparece{
+
+0%{
+opacity:0;
+}
+
+15%{
+opacity:1;
+}
+
+80%{
+opacity:1;
+}
+
+100%{
+opacity:0;
+}
+
+}
+
+
+
+.fraseFinal{
+
+font-family:'Great Vibes';
+
+font-size:75px;
+
+color:#ffb6da;
+
+opacity:0;
+
+animation:aparecer 3s forwards;
+
+animation-delay:10.5s;
+
+}
+
+
+
+@keyframes aparecer{
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+
+
+
+
+.revelacion{
+
+margin-top:50px;
+
+opacity:0;
+
+animation:mostrar 3s forwards;
+
+animation-delay:13.5s;
+
+}
+
+
+
+@keyframes mostrar{
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+
+
+.portada{
+
+width:230px;
+
+height:230px;
+
+object-fit:cover;
+
+border-radius:50%;
+
+border:5px solid #ff9dcc;
+
+box-shadow:
+0 0 40px #ff4f9a;
+
+}
+
+
+
+.nombrePagina{
+
+font-family:'Great Vibes';
+
+font-size:70px;
+
+color:#ffb6d9;
+
+}
+
+
+
+.subtitulo{
+
+max-width:500px;
+
+margin:20px auto;
+
+color:#ddd;
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================================
+              MENU
+===================================== */
+
+
+#menu{
+
+position:sticky;
+
+top:0;
+
+background:#090918cc;
+
+backdrop-filter:blur(10px);
+
+display:flex;
+
+justify-content:center;
+
+gap:40px;
+
+padding:20px;
+
+z-index:20;
+
+}
+
+
+
+#menu a{
+
+color:white;
+
+text-decoration:none;
+
+transition:.3s;
+
+}
+
+
+
+#menu a:hover{
+
+color:#ff8fc5;
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================================
+             HISTORIA
+===================================== */
+
+
+#historia{
+
+padding:100px 10%;
+
+}
+
+
+
+.contenedorHistoria{
+
+display:flex;
+
+align-items:center;
+
+gap:60px;
+
+}
+
+
+
+.imagenHistoria img{
+
+width:400px;
+
+border-radius:20px;
+
+box-shadow:
+0 0 30px #ff4f9a;
+
+}
+
+
+
+.textoHistoria{
+
+font-size:18px;
+
+line-height:2;
+
+}
+
+
+
+.textoHistoria h2{
+
+font-family:'Great Vibes';
+
+font-size:60px;
+
+color:#ffb6d9;
+
+}
+
+
+
+#textoMaquina{
+
+white-space:pre-wrap;
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================================
+             MOMENTOS
+===================================== */
+
+
+#momentos{
+
+padding:100px 10%;
+
+}
+
+
+#momentos h2,
+#cancion h2{
+
+text-align:center;
+
+font-size:45px;
+
+color:#ffb6d9;
+
+}
+
+
+
+.timeline{
+
+display:flex;
+
+flex-direction:column;
+
+gap:80px;
+
+margin-top:60px;
+
+}
+
+
+
+.card{
+
+display:flex;
+
+align-items:center;
+
+gap:50px;
+
+}
+
+
+
+.card.derecha{
+
+flex-direction:row-reverse;
+
+}
+
+
+
+.card img{
+
+width:350px;
+
+height:350px;
+
+object-fit:cover;
+
+border-radius:25px;
+
+box-shadow:
+0 0 30px #ff4f9a;
+
+}
+
+
+
+.info{
+
+font-size:17px;
+
+line-height:1.8;
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================================
+     FRASE ANTES DE LA CARTA
+===================================== */
+
+
+#fraseAntesCarta{
+
+height:50vh;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+text-align:center;
+
+padding:0 15%;
+
+}
+
+
+.fraseGrande{
+
+font-family:'Great Vibes';
+
+font-size:55px;
+
+color:#ffb6d9;
+
+text-shadow:
+0 0 15px #ff4f9a;
+
+opacity:0;
+
+transform:translateY(40px);
+
+transition:1.5s;
+
+}
+
+
+.fraseGrande.visible{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+
+.botonCancionFrase{
+
+margin-top:40px;
+
+opacity:0;
+
+transform:translateY(40px);
+
+transition:1.5s;
+
+transition-delay:.3s;
+
+}
+
+
+.botonCancionFrase.visible{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================================
+             CANCIÓN
+===================================== */
+
+
+#cancion{
+
+text-align:center;
+
+padding:100px 20%;
+
+}
+
+
+
+#cancion p{
+
+margin:40px;
+
+font-size:20px;
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================================
+             SOBRE 3D
+===================================== */
+
+
+#corazon{
+
+height:900px;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+justify-content:center;
+
+position:relative;
+
+}
+
+
+
+/* Botón decorativo "Hay algo que quiero decirte..." */
+
+.botonDecorativo{
+
+cursor:default;
+
+margin-bottom:60px;
+
+}
+
+
+.botonDecorativo:hover{
+
+transform:none;
+
+box-shadow:none;
+
+}
+
+
+
+.sobre{
+
+position:relative;
+
+width:300px;
+
+height:220px;
+
+margin-top:20px;
+
+cursor:pointer;
+
+perspective:1000px;
+
+transition:transform .6s ease;
+
+}
+
+
+.sobre:hover{
+
+transform:scale(1.03);
+
+}
+
+
+
+.cuerpoSobre{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
+background:#d94b7b;
+
+border-radius:10px;
+
+}
+
+
+
+.tapa{
+
+position:absolute;
+
+width:0;
+
+height:0;
+
+border-left:150px solid transparent;
+
+border-right:150px solid transparent;
+
+border-bottom:110px solid #ff739e;
+
+top:0;
+
+transform-origin:top;
+
+transition:1s;
+
+z-index:5;
+
+}
+
+
+
+.corazonSobre{
+
+font-size:60px;
+
+text-align:center;
+
+padding-top:70px;
+
+}
+
+
+
+.carta{
+
+position:absolute;
+
+background:#fffafc;
+
+color:#333;
+
+width:650px;
+
+height:420px;
+
+left:-175px;
+
+bottom:0;
+
+padding:45px;
+
+border-radius:15px;
+
+transition:1.5s;
+
+z-index:20;
+
+overflow:hidden;
+
+box-shadow:
+0 10px 40px rgba(0,0,0,.35);
+
+}
+
+
+
+.carta h1{
+
+font-family:'Great Vibes';
+
+color:#e91e63;
+
+font-size:70px;
+
+text-align:center;
+
+margin-bottom:20px;
+
+}
+
+
+
+.carta p{
+
+font-family:'Playfair Display',serif;
+
+font-size:20px;
+
+line-height:1.8;
+
+text-align:center;
+
+white-space:normal;
+
+}
+
+
+
+.sobre.abierto .carta{
+
+transform:translateY(-260px);
+
+}
+
+
+.sobre.abierto .tapa{
+
+transform:rotateX(180deg);
+
+}
+
+
+
+.mensajeAbrir{
+
+margin-top:40px;
+
+color:#ccc;
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================================
+     FRASE DE TRANSICIÓN
+===================================== */
+
+
+#fraseTransicion{
+
+height:60vh;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+text-align:center;
+
+padding:0 15%;
+
+}
+
+
+#textoTransicion{
+
+font-family:'Great Vibes';
+
+font-size:45px;
+
+color:#ffb6d9;
+
+line-height:1.6;
+
+opacity:0;
+
+transition:2s;
+
+}
+
+
+#textoTransicion.visible{
+
+opacity:1;
+
+}
+
+
+#textoTransicion.oculto{
+
+opacity:0;
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================================
+              FINAL
+===================================== */
+
+
+#final{
+
+padding:100px 15%;
+
+text-align:center;
+
+}
+
+
+
+.cajaFinal{
+
+background:#ffffff10;
+
+padding:60px;
+
+border-radius:30px;
+
+backdrop-filter:blur(10px);
+
+}
+
+
+
+.cajaFinal h1{
+
+font-family:'Great Vibes';
+
+font-size:80px;
+
+color:#ff9dce;
+
+}
+
+
+
+
+
+
+/* =====================================
+              CELULAR
+===================================== */
+
+
+@media(max-width:768px){
+
+
+
+.frase{
+
+font-size:25px;
+
+}
+
+
+
+.fraseFinal{
+
+font-size:50px;
+
+}
+
+
+
+.nombrePagina{
+
+font-size:50px;
+
+}
+
+
+
+
+
+/* HISTORIA */
+
+.contenedorHistoria{
+
+flex-direction:column;
+
+}
+
+
+
+.imagenHistoria img{
+
+width:300px;
+
+}
+
+
+
+
+
+/* MOMENTOS */
+
+.card,
+.card.derecha{
+
+flex-direction:column;
+
+}
+
+
+
+.card img{
+
+width:280px;
+
+height:280px;
+
+}
+
+
+
+
+
+/* MENU */
+
+#menu{
+
+gap:15px;
+
+font-size:13px;
+
+}
+
+
+
+
+
+/* =========================
+        SOBRE Y CARTA
+========================= */
+
+
+
+#corazon{
+
+height:850px;
+
+padding:20px;
+
+}
+
+
+
+.botonDecorativo{
+
+font-size:14px;
+
+padding:12px 24px;
+
+text-align:center;
+
+}
+
+
+
+
+.sobre{
+
+width:260px;
+
+height:190px;
+
+}
+
+
+
+
+.tapa{
+
+border-left:130px solid transparent;
+
+border-right:130px solid transparent;
+
+border-bottom:95px solid #ff739e;
+
+}
+
+
+
+
+/* CARTA CELULAR */
+
+
+.carta{
+
+width:330px;
+
+height:430px;
+
+left:-35px;
+
+padding:25px;
+
+overflow:auto;
+
+}
+
+
+
+.carta h1{
+
+font-size:55px;
+
+}
+
+
+
+.carta p{
+
+font-size:16px;
+
+line-height:1.7;
+
+}
+
+
+#textoTransicion{
+
+font-size:32px;
+
+}
+
+
+.fraseGrande{
+
+font-size:36px;
+
+}
+
+
+
+}
+
+
+
+/* =====================================
+       ANIMACIONES SCROLL
+===================================== */
+
+
+.card,
+.cajaFinal,
+#cancion{
+
+opacity:0;
+
+transform:translateY(60px);
+
+transition:1s;
+
+}
+
+
+
+.visible{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
